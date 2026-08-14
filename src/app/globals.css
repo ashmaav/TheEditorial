@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-background: #FBF9F5;
+  --color-foreground: #2C2C2C;
+  --color-terracotta: #C86D51;
+  --color-olive: #6B705C;
+  --color-linen: #FBF9F5;
+  --color-charcoal: #2C2C2C;
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
