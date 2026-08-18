@@ -1,7 +1,40 @@
+import { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await prisma.post.findUnique({
+    where: { slug }
+  });
+
+  if (!post || post.isArchived) {
+    return {
+      title: "Post Not Found",
+    };
+  }
+
+  return {
+    title: post.title,
+    description: post.subtitle || `Read ${post.title} on Editorial Blog.`,
+    openGraph: {
+      title: post.title,
+      description: post.subtitle || `Read ${post.title} on Editorial Blog.`,
+      type: "article",
+      publishedTime: post.createdAt.toISOString(),
+      authors: ["Editor"],
+      ...(post.coverImage && { images: [post.coverImage] })
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.subtitle || `Read ${post.title} on Editorial Blog.`,
+      ...(post.coverImage && { images: [post.coverImage] })
+    }
+  };
+}
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

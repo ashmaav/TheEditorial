@@ -13,7 +13,10 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Editorial Blog",
+  title: {
+    template: '%s | Editorial Blog',
+    default: 'Editorial Blog',
+  },
   description: "A production-ready editorial blog platform",
 };
 
